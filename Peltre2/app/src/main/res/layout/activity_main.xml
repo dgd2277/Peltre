@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGeneralHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="Historial"
+            app:iconTint="#000000"
+            app:strokeColor="#000000" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/ATabla"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ejercicios"
+            app:iconTint="#000000"
+            app:strokeColor="#000000" />
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/musclesContainer" android:layout_width="370dp" android:layout_height="606dp" android:layout_marginStart="20dp" android:layout_marginTop="35dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+<ImageView android:id="@+id/muscle_1" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_1" />
+<ImageView android:id="@+id/muscle_2" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_2" />
+<ImageView android:id="@+id/muscle_3" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_3" />
+<ImageView android:id="@+id/muscle_4" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_4" />
+<ImageView android:id="@+id/muscle_5" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_5" />
+<ImageView android:id="@+id/muscle_6" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_6" />
+<ImageView android:id="@+id/muscle_7" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_7" />
+<ImageView android:id="@+id/muscle_8" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_8" />
+<ImageView android:id="@+id/muscle_9" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_9" />
+<ImageView android:id="@+id/muscle_10" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_10" />
+<ImageView android:id="@+id/muscle_11" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_11" />
+<ImageView android:id="@+id/muscle_12" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_12" />
+<ImageView android:id="@+id/muscle_13" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_13" />
+<ImageView android:id="@+id/muscle_14" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_14" />
+<ImageView android:id="@+id/muscle_15" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_15" />
+<ImageView android:id="@+id/muscle_16" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_16" />
+<ImageView android:id="@+id/muscle_17" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_17" />
+<ImageView android:id="@+id/muscle_18" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_18" />
+<ImageView android:id="@+id/muscle_19" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_19" />
+<ImageView android:id="@+id/muscle_20" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_20" />
+<ImageView android:id="@+id/muscle_21" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_21" />
+<ImageView android:id="@+id/muscle_22" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_22" />
+<ImageView android:id="@+id/muscle_23" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_23" />
+<ImageView android:id="@+id/muscle_24" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_24" />
+<ImageView android:id="@+id/muscle_25" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_25" />
+<ImageView android:id="@+id/muscle_26" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_26" />
+<ImageView android:id="@+id/muscle_27" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_27" />
+<ImageView android:id="@+id/muscle_28" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_28" />
+<ImageView android:id="@+id/muscle_29" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_29" />
+<ImageView android:id="@+id/muscle_30" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_30" />
+<ImageView android:id="@+id/muscle_31" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_31" />
+<ImageView android:id="@+id/muscle_32" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_32" />
+<ImageView android:id="@+id/muscle_33" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_33" />
+<ImageView android:id="@+id/muscle_34" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_34" />
+<ImageView android:id="@+id/muscle_35" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_35" />
+<ImageView android:id="@+id/muscle_36" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_36" />
+<ImageView android:id="@+id/muscle_37" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_37" />
+<ImageView android:id="@+id/muscle_38" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_38" />
+<ImageView android:id="@+id/muscle_39" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_39" />
+<ImageView android:id="@+id/muscle_40" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_40" />
+<ImageView android:id="@+id/muscle_41" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_41" />
+<ImageView android:id="@+id/muscle_42" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_42" />
+<ImageView android:id="@+id/muscle_43" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_43" />
+<ImageView android:id="@+id/muscle_44" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_44" />
+
+<ImageView android:id="@+id/muscle_45" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_45" />
+<ImageView android:id="@+id/muscle_46" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_46" />
+<ImageView android:id="@+id/muscle_47" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_47" />
+<ImageView android:id="@+id/muscle_48" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_48" />
+<ImageView android:id="@+id/muscle_49" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_49" />
+<ImageView android:id="@+id/muscle_50" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_50" />
+<ImageView android:id="@+id/muscle_51" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_51" />
+<ImageView android:id="@+id/muscle_52" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_52" />
+<ImageView android:id="@+id/muscle_53" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_53" />
+<ImageView android:id="@+id/muscle_54" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_54" />
+<ImageView android:id="@+id/muscle_55" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_55" />
+<ImageView android:id="@+id/muscle_56" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_56" />
+<ImageView android:id="@+id/muscle_57" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_57" />
+<ImageView android:id="@+id/muscle_58" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_58" />
+<ImageView android:id="@+id/muscle_59" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_59" />
+<ImageView android:id="@+id/muscle_60" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_60" />
+<ImageView android:id="@+id/muscle_61" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_61" />
+<ImageView android:id="@+id/muscle_62" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_62" />
+<ImageView android:id="@+id/muscle_63" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_63" />
+<ImageView android:id="@+id/muscle_64" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_64" />
+<ImageView android:id="@+id/muscle_65" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_65" />
+<ImageView android:id="@+id/muscle_66" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_66" />
+<ImageView android:id="@+id/muscle_67" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_67" />
+<ImageView android:id="@+id/muscle_68" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_68" />
+<ImageView android:id="@+id/muscle_69" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_69" />
+<ImageView android:id="@+id/muscle_70" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_70" />
+<ImageView android:id="@+id/muscle_71" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_71" />
+<ImageView android:id="@+id/muscle_72" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_72" />
+<ImageView android:id="@+id/muscle_73" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_73" />
+<ImageView android:id="@+id/muscle_74" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_74" />
+<ImageView android:id="@+id/muscle_75" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_75" />
+<ImageView android:id="@+id/muscle_76" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_76" />
+<ImageView android:id="@+id/muscle_77" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_77" />
+<ImageView android:id="@+id/muscle_78" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_78" />
+<ImageView android:id="@+id/muscle_79" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_79" />
+<ImageView android:id="@+id/muscle_80" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_80" />
+<ImageView android:id="@+id/muscle_81" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_81" />
+<ImageView android:id="@+id/muscle_82" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_82" />
+<ImageView android:id="@+id/muscle_83" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_83" />
+<ImageView android:id="@+id/muscle_84" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_84" />
+<ImageView android:id="@+id/muscle_85" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_85" />
+<ImageView android:id="@+id/muscle_86" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_86" />
+<ImageView android:id="@+id/muscle_87" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_87" />
+<ImageView android:id="@+id/muscle_88" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_88" />
+<ImageView android:id="@+id/muscle_89" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_89" />
+<ImageView android:id="@+id/muscle_90" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_90" />
+<ImageView android:id="@+id/muscle_91" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_91" />
+<ImageView android:id="@+id/muscle_92" android:layout_width="370dp" android:layout_height="606dp" app:srcCompat="@drawable/muscle_92" />
+
+</FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout_editor_absoluteX="0dp">
+
+        <ImageView
+            android:id="@+id/pressBancaStatusIcon"
+            android:layout_width="105dp"
+            android:layout_height="97dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="16dp"
+            android:contentDescription="@string/icono_estado_press_banca"
+            android:visibility="gone"
+            app:srcCompat="@drawable/pectoral" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        app:layout_constraintTop_toBottomOf="@+id/musclesContainer"
+        tools:layout_editor_absoluteX="-16dp">
+
+        <ImageView
+            android:id="@+id/squatsStatusIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="16dp"
+            android:contentDescription="@string/icono_estado_sentadillas"
+            android:visibility="gone"
+            app:srcCompat="@drawable/icono_estado_sentadillas" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/defaultStatusIcon"
+        android:layout_width="384dp"
+        android:layout_height="32dp"
+        android:contentDescription="@string/defecto"
+        app:srcCompat="@drawable/defaultstatusicon"
+        tools:layout_editor_absoluteX="162dp"
+        tools:layout_editor_absoluteY="-37dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+

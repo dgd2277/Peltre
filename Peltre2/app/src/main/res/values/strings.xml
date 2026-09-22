@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Peltre 2</string>
+    <string name="tabla">Tabla</string>
+    <string name="elemento">Elemento</string>
+    <string name="item">Item</string>
+    <string name="ejercicios">Ejercicios</string>
+    <string name="editar_columna_1">Editar columna 1</string>
+    <string name="editar_columna_2">Editar columna 2</string>
+    <string name="imagen_del_elemento">Imagen del Elemento</string>
+    <string name="fecha">Fecha</string>
+    <string name="volumen">Volumen</string>
+    <string name="series">Series</string>
+    <string name="nuevo_ejercicio">Nuevo Ejercicio</string>
+    <string name="nombre_del_elemento">Nombre del Elemento</string>
+    <string name="seguir">Seguir</string>
+    <string name="repeticiones">Repeticiones</string>
+    <string name="peso">Peso</string>
+    <string name="terminar">Terminar</string>
+    <string name="todo">TODO</string>
+    <string name="item_name">Item Name</string>
+    <string name="icono_estado_sentadillas">Icono estado Sentadillas</string>
+    <string name="sentadillas">Sentadillas</string>
+    <string name="press_banca">Press Banca</string>
+    <string name="icono_estado_press_banca">Icono estado Press Banca</string>
+    <string name="defecto">Defecto</string>
+    <string name="estado">Estado</string>
+    <string name="imagenejercicio">ImagenEjercicio</string>
+</resources>
