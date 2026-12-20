@@ -10,7 +10,8 @@ import com.example.myapplication2.data.Exercise
 
 class ItemAdapter(
     private var exercises: List<Exercise>,
-    private val onItemClick: (Exercise) -> Unit
+    private val onItemClick: (Exercise) -> Unit,
+    private val onItemLongClick: (Exercise) -> Unit = {}
 ) : RecyclerView.Adapter<ItemAdapter.ItemViewHolder>() {
 
     class ItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -23,7 +24,7 @@ class ItemAdapter(
             
             // Convert string resource name to int or load from URI
             val context = itemView.context
-            if (exercise.imageResName.startsWith("content://")) {
+            if (exercise.imageResName.startsWith("content://") || exercise.imageResName.startsWith("file://")) {
                 imageView.setImageURI(android.net.Uri.parse(exercise.imageResName))
             } else {
                 val resId = context.resources.getIdentifier(exercise.imageResName, "drawable", context.packageName)
@@ -49,6 +50,10 @@ class ItemAdapter(
 
         holder.itemView.setOnClickListener {
             onItemClick(exercise)
+        }
+        holder.itemView.setOnLongClickListener {
+            onItemLongClick(exercise)
+            true
         }
     }
 

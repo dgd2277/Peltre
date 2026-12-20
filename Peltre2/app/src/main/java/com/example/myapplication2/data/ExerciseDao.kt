@@ -12,7 +12,7 @@ interface ExerciseDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertExercise(exercise: Exercise): Long
 
-    @Query("SELECT * FROM exercises")
+    @Query("SELECT * FROM exercises ORDER BY name COLLATE NOCASE ASC")
     fun getAllExercises(): Flow<List<Exercise>>
 
     @Query("SELECT COUNT(*) FROM exercises")
@@ -32,4 +32,10 @@ interface ExerciseDao {
 
     @Query("DELETE FROM exercises WHERE id = :id")
     suspend fun deleteExerciseById(id: Long)
+
+    @Transaction
+    suspend fun deleteExerciseCompletely(exerciseId: Long) {
+        deleteMuscleCrossRefsForExercise(exerciseId)
+        deleteExerciseById(exerciseId)
+    }
 }

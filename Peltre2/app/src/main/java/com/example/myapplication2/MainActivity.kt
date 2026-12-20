@@ -35,6 +35,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, SecondActivity::class.java))
         }
 
+        findViewById<Button>(R.id.btnProgram).setOnClickListener {
+            startActivity(Intent(this, ProgramActivity::class.java))
+        }
+
         findViewById<Button>(R.id.btnGeneralHistory).setOnClickListener {
             startActivity(Intent(this, GeneralHistoryActivity::class.java))
         }
@@ -54,11 +58,62 @@ class MainActivity : AppCompatActivity() {
         viewModel.loadFatigueData()
     }
 
-    private fun updateMuscleColors(fatigueMap: Map<String, Float>) {
+    private val muscleMap = mapOf(
+        "abdominales" to listOf(R.id.muscle_abdominales),
+        "aductor" to listOf(R.id.muscle_aductor),
+        "anconeo" to listOf(R.id.muscle_anconeo),
+        "biceps_femoral" to listOf(R.id.muscle_biceps_femoral),
+        "biceps_img" to listOf(R.id.muscle_biceps_img),
+        "braquioradial" to listOf(R.id.muscle_braquioradial),
+        "cuadriceps" to listOf(R.id.muscle_cuadriceps),
+        "deltoide_anterior" to listOf(R.id.muscle_deltoide_anterior),
+        "deltoide_medio" to listOf(R.id.muscle_deltoide_medio),
+        "deltoides_posterior" to listOf(R.id.muscle_deltoides_posterior),
+        "dorsal" to listOf(R.id.muscle_dorsal),
+        "dorso" to listOf(R.id.muscle_dorso),
+        "escaleno" to listOf(R.id.muscle_escaleno),
+        "esternocleidomastoideo" to listOf(R.id.muscle_esternocleidomastoideo),
+        "extensor_dedos" to listOf(R.id.muscle_extensor_dedos),
+        "extensor_dedos_pie" to listOf(R.id.muscle_extensor_dedos_pie),
+        "fascia_lata" to listOf(R.id.muscle_fascia_lata),
+        "flexores_dedos" to listOf(R.id.muscle_flexores_dedos),
+        "gemelo_externo" to listOf(R.id.muscle_gemelo_externo),
+        "gemelo_interno" to listOf(R.id.muscle_gemelo_interno),
+        "gluteo_mayor" to listOf(R.id.muscle_gluteo_mayor),
+        "gluteo_medio" to listOf(R.id.muscle_gluteo_medio),
+        "gluteo_menor" to listOf(R.id.muscle_gluteo_menor),
+        "iliaco" to listOf(R.id.muscle_iliaco),
+        "infraespinoso" to listOf(R.id.muscle_infraespinoso),
+        "mano" to listOf(R.id.muscle_mano),
+        "oblicuo_sup" to listOf(R.id.muscle_oblicuo_sup),
+        "oblicuos_inferior" to listOf(R.id.muscle_oblicuos_inferior),
+        "pectineo" to listOf(R.id.muscle_pectineo),
+        "pectoral" to listOf(R.id.muscle_pectoral),
+        "pectoral_suprior" to listOf(R.id.muscle_pectoral_suprior),
+        "peroneo" to listOf(R.id.muscle_peroneo),
+        "pie" to listOf(R.id.muscle_pie),
+        "psoas" to listOf(R.id.muscle_psoas),
+        "romboide" to listOf(R.id.muscle_romboide),
+        "rotula" to listOf(R.id.muscle_rotula),
+        "sartorio" to listOf(R.id.muscle_sartorio),
+        "semimembranoso" to listOf(R.id.muscle_semimembranoso),
+        "serrato" to listOf(R.id.muscle_serrato),
+        "soleo" to listOf(R.id.muscle_soleo),
+        "supinador" to listOf(R.id.muscle_supinador),
+        "tibial" to listOf(R.id.muscle_tibial),
+        "trapecio" to listOf(R.id.muscle_trapecio),
+        "triceps_largo" to listOf(R.id.muscle_triceps_largo),
+        "triceps_lateral" to listOf(R.id.muscle_triceps_lateral),
+        "triceps_medial" to listOf(R.id.muscle_triceps_medial),
+        "vasto_externo" to listOf(R.id.muscle_vasto_externo)
+    )
+
+
+        private fun updateMuscleColors(fatigueMap: Map<String, Float>) {
         for ((resName, fatigue) in fatigueMap) {
-            val resId = resources.getIdentifier(resName, "id", packageName)
-            if (resId != 0) {
-                val imageView = findViewById<ImageView>(resId)
+            val viewIds = muscleMap[resName] ?: continue
+            for (id in viewIds) {
+                val imageView = findViewById<ImageView>(id)
                 if (imageView != null) {
                     applyColorFilter(imageView, fatigue)
                 }
@@ -81,3 +136,5 @@ class MainActivity : AppCompatActivity() {
         imageView.setColorFilter(color, PorterDuff.Mode.SRC_ATOP)
     }
 }
+
+

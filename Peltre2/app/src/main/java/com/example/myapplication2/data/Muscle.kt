@@ -7,5 +7,6 @@ import androidx.room.PrimaryKey
 data class Muscle(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
-    val imageResName: String // e.g., "pectoral", "quadriceps"
+    val imageResName: String, // e.g., "pectoral", "quadriceps"
+    val targetVolume: Float = 5000f
 )

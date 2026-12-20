@@ -32,6 +32,15 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Editar Músculos"
             app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/deleteExerciseButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_delete"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Borrar Ejercicio"
+            app:tint="#FF6B6B" />
     </LinearLayout>
 
     <ImageView
@@ -39,8 +48,15 @@
         android:layout_width="150dp"
         android:layout_height="150dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="12dp"
         android:contentDescription="Imagen del ítem" />
+
+    <include
+        android:id="@+id/searchBar"
+        layout="@layout/view_search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/historyRecyclerView"
