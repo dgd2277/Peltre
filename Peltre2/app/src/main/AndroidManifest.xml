@@ -26,6 +26,7 @@
         <activity android:name=".DialogLayout" />
         <activity android:name=".DetailActivity" />
         <activity android:name=".GeneralHistoryActivity" />
+        <activity android:name=".ProgramActivity" android:exported="false" />
     </application>
 
 </manifest>
