@@ -25,7 +25,14 @@ class ItemAdapter(
             // Convert string resource name to int or load from URI
             val context = itemView.context
             if (exercise.imageResName.startsWith("content://") || exercise.imageResName.startsWith("file://")) {
-                imageView.setImageURI(android.net.Uri.parse(exercise.imageResName))
+                try {
+                    imageView.setImageURI(android.net.Uri.parse(exercise.imageResName))
+                    if (imageView.drawable == null) {
+                        imageView.setImageResource(android.R.drawable.ic_menu_gallery)
+                    }
+                } catch (_: Exception) {
+                    imageView.setImageResource(android.R.drawable.ic_menu_gallery)
+                }
             } else {
                 val resId = context.resources.getIdentifier(exercise.imageResName, "drawable", context.packageName)
                 if (resId != 0) {

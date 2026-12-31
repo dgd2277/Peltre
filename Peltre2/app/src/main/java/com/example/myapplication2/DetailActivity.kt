@@ -1,5 +1,8 @@
 package com.example.myapplication2
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -15,7 +18,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+import java.util.UUID
 
 class DetailActivity : AppCompatActivity() {
     private val viewModel: DetailViewModel by viewModels()
@@ -24,13 +32,18 @@ class DetailActivity : AppCompatActivity() {
     private var allHistoryItems: List<HistoryItem> = emptyList()
     private var currentQuery: String = ""
 
-    private val pickImageLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { uri: android.net.Uri? ->
+    private val pickImageLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri != null) {
-            // Persist permission to read this URI later
-            contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            val imageView = findViewById<ImageView>(R.id.itemImageView)
-            imageView.setImageURI(uri)
-            viewModel.updateExerciseImage(uri.toString())
+            lifecycleScope.launch {
+                val localUri = copyImageToInternalStorage(uri)
+                if (localUri != null) {
+                    val imageView = findViewById<ImageView>(R.id.itemImageView)
+                    imageView.setImageURI(localUri)
+                    viewModel.updateExerciseImage(localUri.toString())
+                } else {
+                    Toast.makeText(this@DetailActivity, "No se pudo cargar la imagen seleccionada", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
@@ -51,11 +64,20 @@ class DetailActivity : AppCompatActivity() {
 
         if (exerciseImageResName != null) {
             if (exerciseImageResName.startsWith("content://") || exerciseImageResName.startsWith("file://")) {
-                imageView.setImageURI(android.net.Uri.parse(exerciseImageResName))
+                try {
+                    imageView.setImageURI(Uri.parse(exerciseImageResName))
+                    if (imageView.drawable == null) {
+                        imageView.setImageResource(android.R.drawable.ic_menu_gallery)
+                    }
+                } catch (_: Exception) {
+                    imageView.setImageResource(android.R.drawable.ic_menu_gallery)
+                }
             } else {
                 val resId = resources.getIdentifier(exerciseImageResName, "drawable", packageName)
                 if (resId != 0) {
                     imageView.setImageResource(resId)
+                } else {
+                    imageView.setImageResource(android.R.drawable.ic_menu_gallery)
                 }
             }
         }
@@ -233,30 +255,64 @@ class DetailActivity : AppCompatActivity() {
             .create()
 
         dialogView.findViewById<Button>(R.id.continueButton)?.setOnClickListener {
-            if (firstNumberInput.text.isNotEmpty() && secondNumberInput.text.isNotEmpty()) {
-                val reps = firstNumberInput.text.toString().toInt()
-                val weight = secondNumberInput.text.toString().toFloat()
-
+            val reps = firstNumberInput.text.toString().trim().toIntOrNull()
+            val weight = secondNumberInput.text.toString().trim().replace(',', '.').toFloatOrNull()
+            if (reps != null && reps > 0 && weight != null && weight >= 0f) {
                 viewModel.addWorkoutSet(exerciseId, reps, weight)
-
-                // Clear inputs to add another set
                 firstNumberInput.text.clear()
                 secondNumberInput.text.clear()
                 Toast.makeText(this, "Serie registrada. Añade otra o termina.", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this, "Por favor, rellena ambos campos", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Introduce valores válidos (reps > 0, peso ≥ 0)", Toast.LENGTH_SHORT).show()
             }
         }
 
         dialogView.findViewById<Button>(R.id.finishButton)?.setOnClickListener {
-            if (firstNumberInput.text.isNotEmpty() && secondNumberInput.text.isNotEmpty()) {
-                val reps = firstNumberInput.text.toString().toInt()
-                val weight = secondNumberInput.text.toString().toFloat()
-                viewModel.addWorkoutSet(exerciseId, reps, weight)
+            val repsText = firstNumberInput.text.toString().trim()
+            val weightText = secondNumberInput.text.toString().trim()
+            if (repsText.isNotEmpty() || weightText.isNotEmpty()) {
+                val reps = repsText.toIntOrNull()
+                val weight = weightText.replace(',', '.').toFloatOrNull()
+                if (reps != null && reps > 0 && weight != null && weight >= 0f) {
+                    viewModel.addWorkoutSet(exerciseId, reps, weight)
+                } else {
+                    Toast.makeText(this, "Introduce valores válidos (reps > 0, peso ≥ 0)", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
             }
             dialog.dismiss()
         }
 
         dialog.show()
+    }
+
+    private suspend fun copyImageToInternalStorage(uri: Uri): Uri? = withContext(Dispatchers.IO) {
+        try {
+            contentResolver.openInputStream(uri)?.use { stream ->
+                val original = BitmapFactory.decodeStream(stream) ?: return@withContext null
+                val maxDim = 1024
+                val scale = minOf(1f, maxDim.toFloat() / maxOf(original.width, original.height))
+                val bmp = if (scale < 1f) {
+                    Bitmap.createScaledBitmap(
+                        original,
+                        (original.width * scale).toInt().coerceAtLeast(1),
+                        (original.height * scale).toInt().coerceAtLeast(1),
+                        true
+                    )
+                } else {
+                    original
+                }
+                val dir = File(filesDir, "exercise_images").apply { mkdirs() }
+                val file = File(dir, "ex_${exerciseId}_${UUID.randomUUID()}.jpg")
+                FileOutputStream(file).use { out ->
+                    bmp.compress(Bitmap.CompressFormat.JPEG, 85, out)
+                }
+                if (bmp !== original) bmp.recycle()
+                original.recycle()
+                Uri.fromFile(file)
+            }
+        } catch (_: Exception) {
+            null
+        }
     }
 }

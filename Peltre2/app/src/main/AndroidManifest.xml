@@ -22,7 +22,6 @@
             </intent-filter>
         </activity>
         <activity android:name=".SecondActivity" />
-        <activity android:name=".ItemAdapter" />
         <activity android:name=".DialogLayout" />
         <activity android:name=".DetailActivity" />
         <activity android:name=".GeneralHistoryActivity" />

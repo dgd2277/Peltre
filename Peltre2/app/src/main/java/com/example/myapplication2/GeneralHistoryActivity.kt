@@ -54,7 +54,7 @@ class GeneralHistoryActivity : AppCompatActivity() {
         historyAdapter = GeneralHistoryAdapter(emptyList()) { set ->
             androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle("Borrar Serie")
-                .setMessage("Deseas borrar esta serie de  ( reps y  kg)?")
+                .setMessage("¿Deseas borrar esta serie de ${set.exerciseName} (${set.reps} reps y ${set.weight} kg)?")
                 .setPositiveButton("Borrar") { _, _ ->
                     viewModel.deleteWorkoutSet(set.setId)
                 }

@@ -32,8 +32,6 @@ class ProgramViewModel(application: Application) : AndroidViewModel(application)
     }
 
     suspend fun getExercisesForMuscle(muscleId: Long): List<Pair<Exercise, Int>> {
-        val crossRefs = db.exerciseDao().getMusclesForExercise(muscleId) // wait, this returns muscles for exercise, I need exercises for muscle!
-        // Let's get all exercises and filter.
         val exercises = db.exerciseDao().getAllExercises().first()
         val result = mutableListOf<Pair<Exercise, Int>>()
         for (ex in exercises) {

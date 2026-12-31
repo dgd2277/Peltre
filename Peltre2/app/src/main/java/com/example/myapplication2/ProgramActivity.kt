@@ -153,10 +153,12 @@ class ProgramActivity : AppCompatActivity() {
                 .setTitle(muscle.name)
                 .setView(scrollView)
                 .setPositiveButton("Guardar") { _, _ ->
-                    val newVol = volumeInput.text.toString().toFloatOrNull()
-                    if (newVol != null) {
+                    val newVol = volumeInput.text.toString().replace(',', '.').toFloatOrNull()
+                    if (newVol != null && newVol > 0f) {
                         viewModel.updateTargetVolume(muscle, newVol)
                         Toast.makeText(this@ProgramActivity, "Volumen actualizado", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this@ProgramActivity, "Introduce un volumen mayor que 0", Toast.LENGTH_SHORT).show()
                     }
                 }
                 .setNegativeButton("Cerrar", null)
